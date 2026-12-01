@@ -49,6 +49,7 @@ for name, label in (('Okserver', 'Server running'), ('Okcomps', 'COMPs next to T
 sp.appendStr('Nextstep', label='Next Step')[0].readOnly = True
 sp.appendPulse('Checksetup', label='Check Setup')
 sp.appendPulse('Help', label='Open the Guide')
+sp.appendPulse('Support', label='Support TD Remote')
 sp.appendStr('Guide', label='Guide')[0].readOnly = True
 
 def ops_par(d):
@@ -103,7 +104,7 @@ pe.nodeX, pe.nodeY = 0, -150
 st = comp.create(parameterexecuteDAT, 'settings')
 st.text = text('td_remote_settings.py')
 ops_par(st).val = '..'
-st.par.pars = 'Port Root Page Onair Record Newcode Refresh Showqr Checksetup Help'
+st.par.pars = 'Port Root Page Onair Record Newcode Refresh Showqr Checksetup Help Support'
 st.par.valuechange = True
 st.par.onpulse = True
 st.nodeX, st.nodeY = 200, -150

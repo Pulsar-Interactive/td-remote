@@ -3,6 +3,8 @@ import random
 
 # The explanation the Help button opens: the landing page's How it works section.
 HELP_URL = 'https://tdremote.pulsarinteractive.ai/#how'
+# The Support button opens the landing's support line, which holds the current payment link.
+SUPPORT_URL = 'https://tdremote.pulsarinteractive.ai/#support'
 
 def new_code(comp):
 	comp.par.Code = '%06d' % random.SystemRandom().randrange(1000000)
@@ -24,7 +26,7 @@ def check_setup(comp):
 		par = getattr(comp.par, name)
 		if bool(par.eval()) != ok:
 			par.val = ok
-	todo = next((hint for _, ok, hint in checks if not ok), 'Everything is set. Phones can control this project.')
+	todo = next((hint for _, ok, hint in checks if not ok), 'Everything is set. Phones can control this project. If it saves your show, press Support TD Remote.')
 	if comp.par.Nextstep.eval() != todo:
 		comp.par.Nextstep = todo
 	if comp.par.Guide.eval() != HELP_URL:
@@ -69,4 +71,6 @@ def onPulse(par):
 		check_setup(par.owner)
 	elif par.name == 'Help':
 		ui.viewFile(HELP_URL)  # opens the link in the default browser
+	elif par.name == 'Support':
+		ui.viewFile(SUPPORT_URL)
 	return

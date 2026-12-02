@@ -92,6 +92,7 @@ def test_setup_page(built):
 		('Nextstep', 'Str', 'Next Step'),
 		('Checksetup', 'Pulse', 'Check Setup'),
 		('Help', 'Pulse', 'Open the Guide'),
+		('Support', 'Pulse', 'Support TD Remote'),
 		('Guide', 'Str', 'Guide'),
 	]
 	assert all(p.readOnly for p in page.pars if p.style != 'Pulse')
@@ -185,7 +186,7 @@ def test_settings_watches_the_component(built):
 	watched = st.par.pars.eval().split()
 	pars = {**page_pars(built)[1], **page_pars(built, 'Setup')[1]}
 	assert set(watched) <= set(pars)
-	assert set(watched) == {'Port', 'Root', 'Page', 'Onair', 'Record', 'Newcode', 'Refresh', 'Showqr', 'Checksetup', 'Help'}
+	assert set(watched) == {'Port', 'Root', 'Page', 'Onair', 'Record', 'Newcode', 'Refresh', 'Showqr', 'Checksetup', 'Help', 'Support'}
 
 
 def test_every_pulse_is_handled_by_settings(built):

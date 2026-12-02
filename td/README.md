@@ -16,7 +16,8 @@
 The component has two parameter pages. **TD Remote** holds the settings (port, pairing, Show QR). **Setup**
 is a checklist of what the phone needs, ticked by `settings.check_setup`: server running, COMPs next to
 TD Remote, a Controls page (with a parameter on it) on one of them, and a paired phone. Next Step says what to do
-about the first one that is missing, and Open the Guide opens https://tdremote.pulsarinteractive.ai/#how.
+about the first one that is missing, Open the Guide opens https://tdremote.pulsarinteractive.ai/#how,
+and Support TD Remote opens https://tdremote.pulsarinteractive.ai/#support.
 
 [build.py](build.py) creates all of it and saves `td-remote.tox`.
 
